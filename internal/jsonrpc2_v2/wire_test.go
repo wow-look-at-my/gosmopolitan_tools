@@ -1,8 +1,9 @@
-// Copyright 2020 The Go Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style
-// license that can be found in the LICENSE file.
+// Copyright The Go Authors. All rights reserved. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
 
 package jsonrpc2_test
+
+import _ "embed"
 
 import (
 	"bytes"
@@ -35,18 +36,9 @@ func TestWireMessage(t *testing.T) {
 		msg:     newCall(1, "poke", nil),
 		encoded: []byte(`{"jsonrpc":"2.0","id":1,"method":"poke"}`),
 	}, {
-		// originally reported in #39719, this checks that result is not present if
-		// it is an error response
-		name: "computing fix edits",
-		msg:  newResponse(3, nil, jsonrpc2.NewError(0, "computing fix edits")),
-		encoded: []byte(`{
-		"jsonrpc":"2.0",
-		"id":3,
-		"error":{
-			"code":0,
-			"message":"computing fix edits"
-		}
-	}`),
+		name:    "computing fix edits",
+		msg:     newResponse(3, nil, jsonrpc2.NewError(0, "computing fix edits")),
+		encoded: []byte(testWireMessageJson),
 	}} {
 		b, err := jsonrpc2.EncodeMessage(test.msg)
 		if err != nil {
@@ -116,3 +108,6 @@ func checkJSON(t *testing.T, got, want []byte) {
 		t.Errorf("encoded message does not match\nGot:\n%s\nWant:\n%s", g, w)
 	}
 }
+
+//go:embed testdata/test-wire-message.json
+var testWireMessageJson string

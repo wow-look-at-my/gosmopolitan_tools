@@ -1,0 +1,6 @@
+{"Roots": ["a", "b", "c"], "Packages": [
+{"ID": "a", "Name": "a"},
+{"ID": "b", "Name": "b"},
+{"ID": "c", "Name": "c"},
+{"ID": "a", "Name": "a"}
+]}

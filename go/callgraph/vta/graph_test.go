@@ -1,6 +1,5 @@
-// Copyright 2021 The Go Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style
-// license that can be found in the LICENSE file.
+// Copyright The Go Authors. All rights reserved. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
 
 package vta
 
@@ -17,14 +16,7 @@ import (
 )
 
 func TestNodeInterface(t *testing.T) {
-	// Since ssa package does not allow explicit creation of ssa
-	// values, we use the values from the program testdata/src/simple.go:
-	//   - basic type int
-	//   - struct X with two int fields a and b
-	//   - global variable "gl"
-	//   - "foo" function
-	//   - "main" function and its
-	//   - first register instruction t0 := *gl
+	// Since ssa package does not allow explicit creation of ssa values, we use the values from the program testdata/src/simple.go:, basic type int.
 	prog, _, err := testProg(t, "testdata/src/simple.go")
 	if err != nil {
 		t.Fatalf("couldn't load testdata/src/simple.go program: %v", err)
@@ -103,12 +95,7 @@ func TestVtaGraph(t *testing.T) {
 	n3 := mapKey{typ: types.NewMap(bint, bint)}
 	n4 := mapValue{typ: types.NewMap(bint, bint)}
 
-	// Create graph
-	//   n1   n2
-	//    \  / /
-	//     n3 /
-	//     | /
-	//     n4
+	// Create graph n1 n2 \ / / n3 / | / n4
 	var g vtaGraph
 	g.addEdge(n1, n3)
 	g.addEdge(n2, n3)
@@ -156,10 +143,9 @@ func TestVtaGraph(t *testing.T) {
 	}
 }
 
-// vtaGraphStr stringifies vtaGraph into a list of strings
-// where each string represents an edge set of the format
-// node -> succ_1, ..., succ_n. succ_1, ..., succ_n are
-// sorted in alphabetical order.
+// vtaGraphStr stringifies vtaGraph into a list of strings where each string
+// represents an edge set of the format node -> succ_1, ..., succ_n. succ_1,
+// ..., succ_n are sorted in alphabetical order.
 func vtaGraphStr(g *vtaGraph) []string {
 	var vgs []string
 	for n := 0; n < g.numNodes(); n++ {

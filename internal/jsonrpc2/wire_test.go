@@ -1,8 +1,9 @@
-// Copyright 2020 The Go Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style
-// license that can be found in the LICENSE file.
+// Copyright The Go Authors. All rights reserved. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
 
 package jsonrpc2_test
+
+import _ "embed"
 
 import (
 	"bytes"
@@ -86,28 +87,16 @@ func TestErrorEncode(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	checkJSON(t, b, []byte(`{
-		"code": 0,
-		"message": ""
-	}`))
+	checkJSON(t, b, []byte(testErrorEncodeJson))
 }
 
 func TestErrorResponse(t *testing.T) {
-	// originally reported in #39719, this checks that result is not present if
-	// it is an error response
 	r, _ := jsonrpc2.NewResponse(jsonrpc2.NewIntID(3), nil, fmt.Errorf("computing fix edits"))
 	data, err := json.Marshal(r)
 	if err != nil {
 		t.Fatal(err)
 	}
-	checkJSON(t, data, []byte(`{
-		"jsonrpc":"2.0",
-		"error":{
-			"code":0,
-			"message":"computing fix edits"
-		},
-		"id":3
-	}`))
+	checkJSON(t, data, []byte(testErrorResponseJson))
 }
 
 func checkJSON(t *testing.T, got, want []byte) {
@@ -124,3 +113,9 @@ func checkJSON(t *testing.T, got, want []byte) {
 		t.Fatalf("Got:\n%s\nWant:\n%s", g, w)
 	}
 }
+
+//go:embed testdata/test-error-encode.json
+var testErrorEncodeJson string
+
+//go:embed testdata/test-error-response.json
+var testErrorResponseJson string
