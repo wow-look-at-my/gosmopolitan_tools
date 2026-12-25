@@ -912,15 +912,17 @@ func (b *builder) emitCallArgs(fn *Function, sig *types.Signature, e *ast.CallEx
 		}
 	}
 
-	// A call omits a suffix of the parameter list when every parameter in that
-	// suffix carries a default.
-	for i := len(args) - offset; i < sig.Params().Len(); i++ {
+	// A call omits a suffix of the parameter list when every parameter in that suffix carries a default.
+	supplied := len(args) - offset // arguments the call supplies itself
+	for i := supplied; i < sig.Params().Len(); i++ {
 		p := sig.Params().At(i)
 		deflt := p.Default()
 		if deflt == nil || deflt.Const == nil {
+			// A parameter the call omits that this builder cannot spell as one value.
 			break
 		}
 		args = append(args, NewConst(deflt.Const, p.Type()))
+		supplied++
 	}
 
 	// Actual->formal assignability conversions for normal parameters.
@@ -928,7 +930,11 @@ func (b *builder) emitCallArgs(fn *Function, sig *types.Signature, e *ast.CallEx
 	if sig.Variadic() {
 		np--
 	}
-	for i := 0; i < np; i++ {
+	nconv := np
+	if supplied < nconv {
+		nconv = supplied // only the arguments the call (with its defaults) has
+	}
+	for i := 0; i < nconv; i++ {
 		args[offset+i] = emitConv(fn, args[offset+i], sig.Params().At(i).Type())
 	}
 

@@ -10,6 +10,30 @@
 
 // copyright.go holds checkCopyright.
 
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
 package copyright
 
 import (

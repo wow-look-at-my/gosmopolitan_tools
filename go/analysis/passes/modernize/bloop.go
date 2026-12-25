@@ -64,7 +64,7 @@ func bloop(pass *analysis.Pass) (any, error) {
 		curFn.Inspect(filter, func(cur inspector.Cursor) (descend bool) {
 			node := cur.Node()
 			if is[*ast.FuncLit](node) {
-				return false // don't descend into FuncLits (e.g. sub-benchmarks)
+				return false // don't descend into funcLits (e.g. sub-benchmarks)
 			}
 			stmt := node.(*ast.ExprStmt)
 			if stmt.Pos() > start {

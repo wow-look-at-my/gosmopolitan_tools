@@ -22,7 +22,7 @@ GOOS=linux GOARCH=amd64 go test ./internal/gcimporter/... ./internal/pkgbits/...
 Depth, including the toolchain-side half: `docs/GOPLS.md` and `docs/OPTIONAL-PARAMS.md` in the gosmopolitan repository.
 
 - **`internal/gcimporter` (indexed format).** `iexportVersionParamDefaults` (4) writes a bool per parameter and the constant behind it. gopls caches each package as shallow export data. A default dropped here makes a call in ANOTHER package report a missing argument.
-- **`internal/pkgbits` and `internal/gcimporter` (unified format).** Bitstream V5 means parameter defaults in this fork. Upstream spends V5 on a method index instead. This tree must not read one. A reader that takes the incorrect field desynchronizes rather than failing. So `ureader.go` keeps V4's method ordering.
+- **`internal/pkgbits` and `internal/gcimporter` (unified format).** Bitstream V5 means parameter defaults in this fork, V6. A struct-literal default and a readonly variable, and V7 the method index upstream spends its own V5 on. A reader that takes the incorrect field desynchronizes rather than failing, so `ureader.go` reads the index only when the stream declares V7.
 - **`go/ssa`.** The builder reads an omitted argument's value off `Var.Default`. It used to index one argument per parameter. That ran past the end of a short call and broke every SSA-based analyzer on that file.
 - **`internal/refactor/inline`.** The inliner supplies an argument for each omitted parameter. Its arity assert fired otherwise.
 - **`gopls/internal/golang/types_format.go`.** A signature prints `= <default>` on an optional parameter. A cloned `ast.Field` keeps its `Default`.
