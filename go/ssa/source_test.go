@@ -176,7 +176,7 @@ func checkVarValue(t *testing.T, pkg *ssa.Package, ref []ast.Node, obj *types.Va
 		gotKind = fmt.Sprintf("%T", v)[len("*ssa."):]
 	}
 
-	// fmt.Printf("%s = %v (kind %q; expect %q) wantAddr=%t gotAddr=%t\n", prefix, v, gotKind, expKind, wantAddr, gotAddr) // debugging
+	// fmt.Printf // debugging
 
 	// Check the kinds match.
 	// "nil" indicates expected failure (e.g. optimized away).

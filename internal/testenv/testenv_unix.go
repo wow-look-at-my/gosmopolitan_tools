@@ -3,6 +3,8 @@
 
 //go:build unix || aix || darwin || dragonfly || freebsd || linux || netbsd || openbsd || solaris
 
+// testenv_unix.go holds Sigquit.
+
 package testenv
 
 import "syscall"

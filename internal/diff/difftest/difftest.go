@@ -6,6 +6,8 @@
 // "golang.org/x/tools/internal/diff"
 package difftest
 
+import _ "embed"
+
 // There are kinds of tests, semantic tests, and 'golden data' tests.
 
 import (
@@ -93,7 +95,7 @@ var TestCases = []struct {
 }, {
 	Name: "insert_line",
 	In:   "1: one\n3: three\n",
-	Out:  "1: one\n2: two\n3: three\n",
+	Out:  testCasesYml,
 	Unified: UnifiedPrefix + `
 @@ -1,2 +1,3 @@
  1: one
@@ -302,3 +304,6 @@ func DiffTest(t *testing.T, compute func(before, after string) []diff.Edit) {
 		})
 	}
 }
+
+//go:embed test-cases.yml
+var testCasesYml string

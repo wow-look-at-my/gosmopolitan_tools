@@ -12,6 +12,8 @@
 // supported and they may be changed arbitrarily in the future.
 package main
 
+import _ "embed"
+
 import (
 	"encoding/json"
 	"fmt"
@@ -429,43 +431,12 @@ func handleJS(w http.ResponseWriter, req *http.Request)   { io.WriteString(w, ma
 func handleCSS(w http.ResponseWriter, req *http.Request)  { io.WriteString(w, mainCSS) }
 
 // TODO(adonovan): avoid CSS reliance on quirks mode and enable strict mode (<!DOCTYPE html>).
-const mainHTML = `<html>
-<head>
-<script src="/main.js"></script>
-<link rel="stylesheet" href="/main.css"></link>
-</head>
-<body onload="onLoad()">
-<h1>go/types playground</h1>
-<p>Select an expression to see information about it.</p>
-<textarea rows='25' id='src'>
-package main
+//
+//go:embed main-html.html
+var mainHTML string
 
-import "fmt"
-
-func main() {
-	fmt.Println("Hello, world!")
-}
-</textarea>
-<div id='out'/>
-</body>
-</html>
-`
-
-const mainJS = `
-function onSelectionChange() {
-	var start = document.activeElement.selectionStart;
-	var end = document.activeElement.selectionEnd;
-	var req = new XMLHttpRequest();
-	req.open("POST", "/select.json?start=" + start + "&end=" + end, false);
-	req.send(document.activeElement.value);
-	var resp = JSON.parse(req.responseText);
-	document.getElementById('out').innerText = resp.Out;
-}
-
-function onLoad() {
-	document.getElementById("src").addEventListener('select', onSelectionChange)
-}
-`
+//go:embed main-js.js
+var mainJS string
 
 const mainCSS = `
 textarea { width: 6in; }

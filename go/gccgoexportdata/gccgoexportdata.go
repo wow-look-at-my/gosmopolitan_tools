@@ -92,9 +92,6 @@ func firstSection(a []byte) ([]byte, error) {
 		var payload []byte
 		payload, a = a[:size], a[size+size&1:]
 
-		// Skip special files: "/" archive symbol table "/SYM64/" archive symbol
-		// table on e.g. s390x "//" archive string table (if any filename is >15
-		// bytes)
 		if name == "/" || name == "/SYM64/" || name == "//" {
 			continue
 		}

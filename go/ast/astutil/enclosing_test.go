@@ -3,6 +3,8 @@
 
 package astutil_test
 
+import _ "embed"
+
 // This file defines tests of PathEnclosingInterval.
 
 // TODO(adonovan): exhaustive tests that run over the whole input tree, not
@@ -57,26 +59,9 @@ func findInterval(t *testing.T, fset *token.FileSet, input, substr string) (f *a
 }
 
 // Common input for following tests.
-const input = `
-// Hello.
-package main
-import "fmt"
-func f() {}
-func main() {
-	z := (x + y) // add them
-        f() // NB: ExprStmt and its CallExpr have same Pos/End
-}
-
-func g[A any, P interface{ctype1| ~ctype2}](a1 A, p1 P) {}
-
-type PT[T constraint] struct{ t T }
-
-func (r recv) method(p param) {}
-
-var v GT[targ1]
-
-var h = g[ targ2, targ3]
-`
+//
+//go:embed testdata/input.js
+var input string
 
 func TestPathEnclosingInterval_Exact(t *testing.T) {
 	type testCase struct {

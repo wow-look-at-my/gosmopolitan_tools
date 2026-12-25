@@ -3,6 +3,8 @@
 
 //go:build go1.23
 
+// iter.go holds PreorderSeq.
+
 package inspector
 
 import (

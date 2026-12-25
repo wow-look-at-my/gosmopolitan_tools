@@ -3,6 +3,8 @@
 
 //go:build unix
 
+// invoke_unix.go holds sigStuckProcess.
+
 package gocommand
 
 import "syscall"

@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// load.go holds Packages.
+
 package ssautil
 
 // This file defines utility functions for constructing programs in SSA form.

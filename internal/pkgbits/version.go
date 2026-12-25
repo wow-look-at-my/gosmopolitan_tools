@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// version.go holds Version.
+
 package pkgbits
 
 // Version indicates a version of a unified IR bitstream.
@@ -16,7 +18,7 @@ const (
 	// V2: removes unused legacy fields and supports type parameters for aliases.
 	V2
 
-	// V3.
+	// V3: introduces a more compact format for composite literal element lists. - negative lengths indicate that (some) elements may have keys.
 	V3
 
 	// V4: encodes generic methods as standalone function objects
@@ -27,6 +29,9 @@ const (
 
 	// V6: a parameter default may be a struct literal of constants, and a variable carries its readonly bit
 	V6
+
+	// V7: encodes the index of methods to preserve relative order of nongeneric and generic methods (go.dev/issue/81188).
+	V7
 
 	numVersions = iota
 )
@@ -80,9 +85,7 @@ var introduced = [numFields]Version{
 	ParamDefaults:       V5,
 	StructParamDefaults: V6,
 	ReadonlyVars:        V6,
-
-	// numVersions is above every version a stream can declare, so Has is false for all of them.
-	PreserveMethodOrder: numVersions,
+	PreserveMethodOrder: V7,
 }
 
 var removed = [numFields]Version{

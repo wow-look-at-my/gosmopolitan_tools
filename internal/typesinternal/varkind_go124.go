@@ -3,6 +3,8 @@
 
 //go:build !go1.25
 
+// varkind_go124.go holds GetVarKind.
+
 package typesinternal
 
 import "go/types"

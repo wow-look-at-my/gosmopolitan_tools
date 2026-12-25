@@ -412,9 +412,6 @@ func (r link) run(name string, count int) error {
 // runBuildCmd runs "tool args..." in dir, measures standard build
 // tool metrics, and prints a benchmark line. The caller may print
 // additional metrics and then must print a newline.
-//
-// This assumes tool accepts standard build tool flags like
-// -memprofilerate, -memprofile, and -cpuprofile.
 func runBuildCmd(name string, count int, dir, tool string, args []string) error {
 	var preArgs []string
 	if *flagMemprofilerate >= 0 {

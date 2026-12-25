@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// mode.go holds BuilderMode.
+
 package ssa
 
 // This file defines the BuilderMode type and its command-line flag.

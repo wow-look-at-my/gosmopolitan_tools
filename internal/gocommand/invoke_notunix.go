@@ -3,6 +3,8 @@
 
 //go:build !unix
 
+// invoke_notunix.go holds sigStuckProcess.
+
 package gocommand
 
 import "os"

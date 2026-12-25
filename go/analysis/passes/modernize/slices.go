@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// slices.go holds AppendClippedAnalyzer.
+
 package modernize
 
 import (
@@ -55,16 +57,7 @@ func appendclipped(pass *analysis.Pass) (any, error) {
 			return
 		}
 
-		// If any slice arg has a different type from the base (and thus the result)
-		// don't offer a fix, to avoid changing the return type, e.g:
-		//     type S []int
-		//   - x := append([]int(nil), S{}...) // x: []int
-		//   + x := slices.Clone(S{}) // x: S
-		// We could do better by inserting an explicit generic instantiation:
-		//   x := slices.Clone[[]int](S{})
-		// but this is often unnecessary and unwanted, such as when the value is
-		// used an in assignment context that provides an explicit type:
-		//   var x []int = slices.Clone(S{})
+		// This covers if any slice arg has a different type from the base (and thus the result) do not offer a fix, to avoid changing the return type.
 		baseType := info.TypeOf(base)
 		for _, arg := range sliceArgs {
 			if !types.Identical(info.TypeOf(arg), baseType) {

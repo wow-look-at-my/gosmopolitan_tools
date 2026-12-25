@@ -3,6 +3,8 @@
 
 //go:build plan9
 
+// robustio_plan9.go holds isEphemeralError.
+
 package robustio
 
 import (

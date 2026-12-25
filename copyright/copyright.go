@@ -2,6 +2,14 @@
 // governed by a BSD-style license that can be found in the LICENSE file.
 
 // Package copyright checks that files have the correct copyright notices.
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
+// copyright.go holds checkCopyright.
+
 package copyright
 
 import (

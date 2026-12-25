@@ -614,12 +614,19 @@ func (pr *pkgReader) objIdx(idx pkgbits.Index) (*types.Package, string) {
 			}
 
 			if r.Version().Has(pkgbits.GenericMethods) {
-				// A stream emits all non-generic methods before all generic ones, so a type that has both loses its source order.
-				var methods []*types.Func
+				// A stream emits all non-generic methods before all generic ones, so a
+				// type that has both loses its source order.
+				type indexedMethod struct {
+					index int
+					fn    *types.Func
+				}
+
+				var methods []indexedMethod
 
 				// ordinary methods
 				for range r.Len() {
-					methods = append(methods, r.method())
+					idx, m := r.method()
+					methods = append(methods, indexedMethod{idx, m})
 				}
 
 				// generic methods
@@ -635,20 +642,31 @@ func (pr *pkgReader) objIdx(idx pkgbits.Index) (*types.Package, string) {
 					pkg, name := r.selector()
 					rtparams := r.typeParamNames(true)
 					recv := r.param()
+					methodIdx := -1
+					if r.Version().Has(pkgbits.PreserveMethodOrder) {
+						methodIdx = r.Len()
+					}
 					tparams := r.typeParamNames(false)
 					sig := r.signature(recv, rtparams, tparams)
 
 					pr.retireReader(r)
-					methods = append(methods, types.NewFunc(pos, pkg, name, sig))
+					methods = append(methods, indexedMethod{methodIdx, types.NewFunc(pos, pkg, name, sig)})
+				}
+
+				if r.Version().Has(pkgbits.PreserveMethodOrder) {
+					sort.Slice(methods, func(i, j int) bool {
+						return methods[i].index < methods[j].index
+					})
 				}
 
 				for _, m := range methods {
-					named.AddMethod(m)
+					named.AddMethod(m.fn)
 				}
 
 			} else {
 				for range r.Len() {
-					named.AddMethod(r.method())
+					_, m := r.method()
+					named.AddMethod(m)
 				}
 			}
 
@@ -758,8 +776,12 @@ func (r *reader) typeParamNames(isGenMeth bool) []*types.TypeParam {
 	return tparams
 }
 
-func (r *reader) method() *types.Func {
+func (r *reader) method() (int, *types.Func) {
 	r.Sync(pkgbits.SyncMethod)
+	idx := -1
+	if r.Version().Has(pkgbits.PreserveMethodOrder) {
+		idx = r.Len()
+	}
 	pos := r.pos()
 	pkg, name := r.selector()
 
@@ -767,7 +789,7 @@ func (r *reader) method() *types.Func {
 	sig := r.signature(r.param(), rparams, nil)
 
 	_ = r.pos() // TODO(mdempsky): Remove; this is a hacker for linker.go.
-	return types.NewFunc(pos, pkg, name, sig)
+	return idx, types.NewFunc(pos, pkg, name, sig)
 }
 
 func (r *reader) qualifiedIdent() (*types.Package, string) { return r.ident(pkgbits.SyncSym) }

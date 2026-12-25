@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// fix.go holds importToGroup.
+
 package imports
 
 import (
@@ -1577,9 +1579,7 @@ type symbolSearcher struct {
 //
 // If successful, returns the resulting package.
 func (s *symbolSearcher) search(ctx context.Context, candidates []pkgDistance, pkgName string, symbols map[string]bool) (*pkg, error) {
-	// Sort the candidates by their import package length, assuming that shorter
-	// package names are better than long ones. this sorts by the de-vendored
-	// name, so there's no "penalty" for vendoring.
+	// Sort the candidates by their import package length, assuming that shorter package names are better than long ones. this sorts by the de-vendored name.
 	sort.Sort(byDistanceOrImportPathShortLength(candidates))
 	if s.logf != nil {
 		for i, c := range candidates {

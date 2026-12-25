@@ -3,6 +3,8 @@
 
 package present
 
+import _ "embed"
+
 import (
 	"fmt"
 	"html/template"
@@ -24,16 +26,7 @@ func main() {
 	fmt.Println("hello, test")
 }
 `)
-	helloTestHTML := template.HTML(`
-<pre><span num="2">package main</span>
-<span num="3"></span>
-<span num="4">import &#34;fmt&#34;</span>
-<span num="5"></span>
-<span num="6">func main() {</span>
-<span num="7">    fmt.Println(&#34;hello, test&#34;)</span>
-<span num="8">}</span>
-</pre>
-`)
+	helloTestHTML := template.HTML(testParseCodeXml)
 	helloTestHL := []byte(`
 package main
 
@@ -132,7 +125,7 @@ func main() { // HLfunc
 				FileName: "main.go",
 				Play:     false,
 				Raw:      []byte("func main() {\n\tfmt.Println(\"hello, test\")\n}"),
-				Text:     "<pre><span num=\"6\">func main() {</span>\n<span num=\"7\">    fmt.Println(&#34;hello, test&#34;)</span>\n<span num=\"8\">}</span>\n</pre>",
+				Text:     testParseCodeXml2,
 			},
 		},
 		{
@@ -222,3 +215,9 @@ func main() { // HLfunc
 		}
 	}
 }
+
+//go:embed testdata/test-parse-code.xml
+var testParseCodeXml string
+
+//go:embed testdata/test-parse-code-2.xml
+var testParseCodeXml2 string

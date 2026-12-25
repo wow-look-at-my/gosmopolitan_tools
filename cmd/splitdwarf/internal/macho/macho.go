@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// macho.go holds FileHeader.
+
 package macho
 
 import (
@@ -266,7 +268,6 @@ type (
 		ExportOff, ExportLen     uint32 // file offset and length
 	}
 
-	// LC_CODE_SIGNATURE, LC_SEGMENT_SPLIT_INFO, LC_FUNCTION_STARTS, LC_DATA_IN_CODE, LC_DYLIB_CODE_SIGN_DRS
 	LinkEditDataCmd struct {
 		LoadCmd
 		Len              uint32

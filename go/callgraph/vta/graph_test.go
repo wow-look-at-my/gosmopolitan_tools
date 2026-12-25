@@ -16,14 +16,7 @@ import (
 )
 
 func TestNodeInterface(t *testing.T) {
-	// Since ssa package does not allow explicit creation of ssa
-	// values, we use the values from the program testdata/src/simple.go:
-	//   - basic type int
-	//   - struct X with two int fields a and b
-	//   - global variable "gl"
-	//   - "foo" function
-	//   - "main" function and its
-	//   - first register instruction t0 := *gl
+	// Since ssa package does not allow explicit creation of ssa values, we use the values from the program testdata/src/simple.go:, basic type int.
 	prog, _, err := testProg(t, "testdata/src/simple.go")
 	if err != nil {
 		t.Fatalf("couldn't load testdata/src/simple.go program: %v", err)

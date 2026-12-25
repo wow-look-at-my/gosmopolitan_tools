@@ -7,6 +7,8 @@
 
 package main
 
+import _ "embed"
+
 import (
 	"bytes"
 	"errors"
@@ -23,38 +25,10 @@ import (
 // This file contains a test that checks the output files existence
 // and content when stringer has types from multiple different input
 // files to choose from.
-//
-// Input is specified in a txtar string.
 
 // Several tests expect the type Foo generated in some package.
 func expectFooString(pkg string) []byte {
-	return fmt.Appendf(nil, `
-// Header comment ignored.
-
-package %s
-
-import "strconv"
-
-func _() {
-	// An "invalid array index" compiler error signifies that the constant values have changed.
-	// Re-run the stringer command to generate them again.
-	var x [1]struct{}
-	_ = x[fooX-0]
-	_ = x[fooY-1]
-	_ = x[fooZ-2]
-}
-
-const _Foo_name = "fooXfooYfooZ"
-
-var _Foo_index = [...]uint8{0, 4, 8, 12}
-
-func (i Foo) String() string {
-	idx := int(i) - 0
-	if i < 0 || idx >= len(_Foo_index)-1 {
-		return "Foo(" + strconv.FormatInt(int64(i), 10) + ")"
-	}
-	return _Foo_name[_Foo_index[idx]:_Foo_index[idx+1]]
-}`, pkg)
+	return fmt.Appendf(nil, expectFooStringJs, pkg)
 }
 
 func TestMultifileStringer(t *testing.T) {
@@ -273,83 +247,11 @@ type Baz int
 const bazX Baz = 1
 `),
 			expectFiles: map[string][]byte{
-				"foo_string.go": []byte(`
-// Header comment ignored.
+				"foo_string.go": []byte(testMultifileStringerJs),
 
-package main
+				"bar_string_test.go": []byte(testMultifileStringerJs2),
 
-import "strconv"
-
-func _() {
-	// An "invalid array index" compiler error signifies that the constant values have changed.
-	// Re-run the stringer command to generate them again.
-	var x [1]struct{}
-	_ = x[fooX-1]
-}
-
-const _Foo_name = "fooX"
-
-var _Foo_index = [...]uint8{0, 4}
-
-func (i Foo) String() string {
-	idx := int(i) - 1
-	if i < 1 || idx >= len(_Foo_index)-1 {
-		return "Foo(" + strconv.FormatInt(int64(i), 10) + ")"
-	}
-	return _Foo_name[_Foo_index[idx]:_Foo_index[idx+1]]
-}`),
-
-				"bar_string_test.go": []byte(`
-// Header comment ignored.
-
-package main
-
-import "strconv"
-
-func _() {
-	// An "invalid array index" compiler error signifies that the constant values have changed.
-	// Re-run the stringer command to generate them again.
-	var x [1]struct{}
-	_ = x[barX-1]
-}
-
-const _Bar_name = "barX"
-
-var _Bar_index = [...]uint8{0, 4}
-
-func (i Bar) String() string {
-	idx := int(i) - 1
-	if i < 1 || idx >= len(_Bar_index)-1 {
-		return "Bar(" + strconv.FormatInt(int64(i), 10) + ")"
-	}
-	return _Bar_name[_Bar_index[idx]:_Bar_index[idx+1]]
-}`),
-
-				"baz_string_test.go": []byte(`
-// Header comment ignored.
-
-package main_test
-
-import "strconv"
-
-func _() {
-	// An "invalid array index" compiler error signifies that the constant values have changed.
-	// Re-run the stringer command to generate them again.
-	var x [1]struct{}
-	_ = x[bazX-1]
-}
-
-const _Baz_name = "bazX"
-
-var _Baz_index = [...]uint8{0, 4}
-
-func (i Baz) String() string {
-	idx := int(i) - 1
-	if i < 1 || idx >= len(_Baz_index)-1 {
-		return "Baz(" + strconv.FormatInt(int64(i), 10) + ")"
-	}
-	return _Baz_name[_Baz_index[idx]:_Baz_index[idx+1]]
-}`),
+				"baz_string_test.go": []byte(testMultifileStringerJs3),
 			},
 		},
 
@@ -463,3 +365,15 @@ func trimHeader(s []byte) []byte {
 	}
 	return s
 }
+
+//go:embed testdata/expect-foo-string.js
+var expectFooStringJs string
+
+//go:embed testdata/test-multifile-stringer.js
+var testMultifileStringerJs string
+
+//go:embed testdata/test-multifile-stringer-2.js
+var testMultifileStringerJs2 string
+
+//go:embed testdata/test-multifile-stringer-3.js
+var testMultifileStringerJs3 string

@@ -3,6 +3,8 @@
 
 package packages_test
 
+import _ "embed"
+
 import (
 	"bytes"
 	"encoding/json"
@@ -1744,12 +1746,7 @@ func driver1() {
 
 // driver2 returns package with the same ID.
 func driver2() {
-	fmt.Println(`{"Roots": ["a", "b", "c"], "Packages": [
-{"ID": "a", "Name": "a"},
-{"ID": "b", "Name": "b"},
-{"ID": "c", "Name": "c"},
-{"ID": "a", "Name": "a"}
-]}`)
+	fmt.Println(driver2Json)
 }
 
 // copyfile copies a file from src to dst.
@@ -3506,22 +3503,7 @@ func TestCompiledGoFilesIncludesDepsErrors(t *testing.T) {
 	testenv.NeedsGoPackages(t)
 	testenv.NeedsTool(t, "cgo")
 
-	dir := writeTree(t, `
--- go.mod --
-module example.com
-go 1.18
-
--- a/a.go --
-package a
-
-/*
-#cgo CFLAGS: -I/nonexistent
-#include <missing.h>
-*/
-import "C"
-
-func Foo() {}
-`)
+	dir := writeTree(t, testCompiledGoFilesIncludesDepsErrorsC)
 	pkgs, err := packages.Load(&packages.Config{
 		Dir:  dir,
 		Mode: packages.LoadAllSyntax,
@@ -3638,3 +3620,9 @@ func cond[T any](cond bool, t, f T) T {
 		return f
 	}
 }
+
+//go:embed testdata/driver2.json
+var driver2Json string
+
+//go:embed testdata/test-compiled-go-files-includes-deps-errors.c
+var testCompiledGoFilesIncludesDepsErrorsC string

@@ -287,13 +287,7 @@ func lockPath(tpkg *types.Package, typ types.Type, seen map[types.Type]bool) typ
 			subpath := lockPath(tpkg, term.Type(), seen)
 			if len(subpath) > 0 {
 				if term.Tilde() {
-					// Prepend a tilde to our lock path entry to clarify the resulting
-					// diagnostic message. Consider the following example:
-					//
-					//  func _[Mutex interface{ ~sync.Mutex; M() }](m Mutex) {}
-					//
-					// Here the naive error message will be something like "passes lock by
-					// value: Mutex contains sync.Mutex".
+					// Prepend a tilde to our lock path entry to clarify the resulting diagnostic message.
 					subpath[len(subpath)-1] = "~" + subpath[len(subpath)-1]
 				}
 				return append(subpath, typ.String())

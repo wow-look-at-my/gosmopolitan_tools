@@ -3,6 +3,8 @@
 
 //go:build windows || darwin || plan9
 
+// robustio_flaky.go holds retry.
+
 package robustio
 
 import (

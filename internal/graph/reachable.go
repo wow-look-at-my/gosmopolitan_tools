@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// reachable.go holds Reachable.
+
 package graph
 
 // Reachable returns the set of nodes reachable from the given roots.

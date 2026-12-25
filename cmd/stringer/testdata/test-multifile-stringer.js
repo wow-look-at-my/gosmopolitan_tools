@@ -1,0 +1,25 @@
+
+// Header comment ignored.
+
+package main
+
+import "strconv"
+
+func _() {
+	// An "invalid array index" compiler error signifies that the constant values have changed.
+	// Re-run the stringer command to generate them again.
+	var x [1]struct{}
+	_ = x[fooX-1]
+}
+
+const _Foo_name = "fooX"
+
+var _Foo_index = [...]uint8{0, 4}
+
+func (i Foo) String() string {
+	idx := int(i) - 1
+	if i < 1 || idx >= len(_Foo_index)-1 {
+		return "Foo(" + strconv.FormatInt(int64(i), 10) + ")"
+	}
+	return _Foo_name[_Foo_index[idx]:_Foo_index[idx+1]]
+}

@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// whitelist.go holds unkeyedLiteral.
+
 package composite
 
 // unkeyedLiteral is a white list of types in the standard packages

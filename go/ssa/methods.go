@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// methods.go holds MethodValue.
+
 package ssa
 
 // This file defines utilities for population of method sets.

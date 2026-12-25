@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// import.go holds Imports.
+
 package stdlib
 
 // This file provides the API for the import graph of the standard library.

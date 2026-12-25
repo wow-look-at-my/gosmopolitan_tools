@@ -167,19 +167,17 @@ func TestReportInvalidDiagnostic(t *testing.T) {
 	}
 }
 
-// TestScript runs script-driven tests in testdata/*.txt.
-// Each file is a txtar archive, expanded to a temporary directory.
+// TestScript runs script-driven tests in testdata/*.txt. Each file is a txtar
+// archive, expanded to a temporary directory.
 //
 // The comment section of the archive is a script, with the following
 // commands:
 //
 //	# comment
-//		ignored
-//	blank line
-//		ignored
-//	skip k=v...
-//		Skip the test if any k=v string is a substring of the string
-//		"GOOS=darwin GOARCH=arm64" appropriate to the current build.
+//
+// ignored blank line ignored skip k=v... Skip the test if any k=v string is a
+// substring of the string "GOOS=darwin GOARCH=arm64" appropriate to the
+// current build.
 func TestScript(t *testing.T) {
 	testenv.NeedsExec(t)
 	testenv.NeedsGoPackages(t)

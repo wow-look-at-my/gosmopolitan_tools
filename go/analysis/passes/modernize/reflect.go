@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// reflect.go holds usesNonTypeSymbol.
+
 package modernize
 
 // This file defines modernizers that use the "reflect" package.

@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// lift.go holds debugLifting.
+
 package ssa
 
 // This file defines the lifting pass which tries to "lift" Alloc cells
@@ -96,10 +98,7 @@ func lift(fn *Function) {
 
 	// During this pass we will replace some BasicBlock.Instrs (allocs, loads and stores) with nil.
 
-	// While we're here, we also eliminate 'rundefers' instructions and
-	// ssa:deferstack() in functions that contain no 'defer' instructions. we
-	// also eliminate 's = ssa:deferstack()' calls if s doesn't escape, replacing
-	// s with nil in Defer{DeferStack: s}.
+	// While we are here, we also eliminate 'rundefers' instructions and ssa:deferstack().
 	usesDefer := false
 	deferstackAlloc, deferstackCall := deferstackPreamble(fn)
 	eliminateDeferStack := deferstackAlloc != nil && !deferstackAlloc.Heap

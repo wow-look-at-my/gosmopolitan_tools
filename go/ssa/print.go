@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// print.go holds relName.
+
 package ssa
 
 // This file implements the String() methods for all Value and

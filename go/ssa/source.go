@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// source.go holds EnclosingFunction.
+
 package ssa
 
 // This file defines utilities for working with source positions
@@ -38,11 +40,7 @@ outer:
 					continue outer
 				}
 			}
-			// SSA function not found:
-			// - package not yet built, or maybe
-			// - builder skipped FuncLit in dead block
-			//   (in principle; but the Builder
-			//   generates even dead FuncLits).
+			// SSA function not found: - package not yet built, or maybe. - builder skipped FuncLit in dead block (in principle.
 			return nil
 		}
 	}

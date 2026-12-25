@@ -9,6 +9,8 @@ the copyright notice and the other notices below. It is fine (and often
 tidier) to do that in a separate file such as NOTICE, LICENCE or COPYING.
 */
 
+// yacc.go holds ACTSIZE.
+
 package main
 
 // yacc major difference is lack of stem ("y" variable)

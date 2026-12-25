@@ -53,7 +53,7 @@ func (c *CFGs) NoReturn(fn *types.Func) bool {
 	return c.noReturn[fn]
 }
 
-// CFGs has maps: funcDecls for named functions and funcLits for unnamed ones.
+// CFGs has maps.
 
 type declInfo struct {
 	decl    *ast.FuncDecl

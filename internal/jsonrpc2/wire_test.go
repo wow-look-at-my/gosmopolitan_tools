@@ -3,6 +3,8 @@
 
 package jsonrpc2_test
 
+import _ "embed"
+
 import (
 	"bytes"
 	"encoding/json"
@@ -85,10 +87,7 @@ func TestErrorEncode(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	checkJSON(t, b, []byte(`{
-		"code": 0,
-		"message": ""
-	}`))
+	checkJSON(t, b, []byte(testErrorEncodeJson))
 }
 
 func TestErrorResponse(t *testing.T) {
@@ -97,14 +96,7 @@ func TestErrorResponse(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	checkJSON(t, data, []byte(`{
-		"jsonrpc":"2.0",
-		"error":{
-			"code":0,
-			"message":"computing fix edits"
-		},
-		"id":3
-	}`))
+	checkJSON(t, data, []byte(testErrorResponseJson))
 }
 
 func checkJSON(t *testing.T, got, want []byte) {
@@ -121,3 +113,9 @@ func checkJSON(t *testing.T, got, want []byte) {
 		t.Fatalf("Got:\n%s\nWant:\n%s", g, w)
 	}
 }
+
+//go:embed testdata/test-error-encode.json
+var testErrorEncodeJson string
+
+//go:embed testdata/test-error-response.json
+var testErrorResponseJson string

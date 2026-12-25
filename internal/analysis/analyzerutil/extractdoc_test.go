@@ -3,6 +3,8 @@
 
 package analyzerutil_test
 
+import _ "embed"
+
 import (
 	"go/parser"
 	"go/token"
@@ -20,11 +22,11 @@ func TestExtractDocMatchesTheParser(t *testing.T) {
 	for _, content := range []string{
 		"// Package p\n//\n// # Analyzer foo\n//\n// foo: a summary  \n//\n//\n//\n// more\n//go:generate nothing\n// last\npackage p\n",
 		"// Copyright\n\n//go:build tag\n\n//Package p\n//\n//# Analyzer foo\n//\n//foo: a summary\n//  indented\n//\tline\npackage\tp\n",
-		"/*\nPackage p\n\n# Analyzer foo\n\nfoo: a summary\n*/\npackage p\n",
-		"// Copyright\n\n/*\nPackage p\n\n\n# Analyzer foo\n\nfoo: a summary  \n\twg.Go(func(){ ... })\n*/\npackage p\n",
-		"/* Package p */\n/*\n# Analyzer foo\n\nfoo: a summary\n*/\npackage p\n",
-		"/*\nPackage p\n\n# Analyzer foo\n\nfoo: a summary\n*/\n\npackage p\n",
-		"/*\nPackage p\n\n# Analyzer foo\n\nfoo: a summary\n*/ var x = 1\npackage p\n",
+		testExtractDocMatchesTheParserMd,
+		testExtractDocMatchesTheParserMd2,
+		testExtractDocMatchesTheParserMd3,
+		testExtractDocMatchesTheParserMd4,
+		testExtractDocMatchesTheParserMd5,
 		"// Package p\n//\n// # Analyzer foo\n//\n// foo: a summary\n//\n// # Analyzer bar\n//\n// bar: another\npackage p\n",
 	} {
 		for _, name := range []string{"foo", "bar", "nope"} {
@@ -132,3 +134,18 @@ var x = syntax error
 		}
 	}
 }
+
+//go:embed testdata/test-extract-doc-matches-the-parser.md
+var testExtractDocMatchesTheParserMd string
+
+//go:embed testdata/test-extract-doc-matches-the-parser-2.md
+var testExtractDocMatchesTheParserMd2 string
+
+//go:embed testdata/test-extract-doc-matches-the-parser-3.md
+var testExtractDocMatchesTheParserMd3 string
+
+//go:embed testdata/test-extract-doc-matches-the-parser-4.md
+var testExtractDocMatchesTheParserMd4 string
+
+//go:embed testdata/test-extract-doc-matches-the-parser-5.md
+var testExtractDocMatchesTheParserMd5 string

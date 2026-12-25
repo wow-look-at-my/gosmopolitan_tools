@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// digraph.go holds digraph.
+
 package main // import "golang.org/x/tools/cmd/digraph"
 
 // TODO(adonovan):

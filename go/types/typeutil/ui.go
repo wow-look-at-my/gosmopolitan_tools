@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// ui.go holds IntuitiveMethodSet.
+
 package typeutil
 
 // This file defines utilities for user interfaces that display types.

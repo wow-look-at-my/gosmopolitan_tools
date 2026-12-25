@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// nilness.go holds fact.
+
 package nilness
 
 import (
@@ -38,8 +40,8 @@ func run(pass *analysis.Pass) (any, error) {
 }
 
 func runFunc(pass *analysis.Pass, fn *ssa.Function) {
-	// Skip cgo-generated functions annotated with //go:cgo_unsafe_args such as
-	// _cgo_cmalloc since they behave in magical ways not captured by the SSA.
+	// Skip cgo-generated functions annotated since they behave in magical ways
+	// not captured by the SSA.
 	if hasCgoUnsafeArgs(fn) {
 		return
 	}

@@ -192,9 +192,7 @@ func bundle(src, dst, dstpkg, prefix, buildTags string) ([]byte, error) {
 
 	// BUG(adonovan,shurcooL).
 
-	// TODO(adonovan,shurcooL):
-	// - detect shadowing issues, and either return error or resolve them
-	// - preserve comments from the original import declarations.
+	// TODO(adonovan,shurcooL): - detect shadowing issues, and either return error or resolve them. - preserve comments from the original import declarations.
 
 	// pkgStd and pkgExt are sets of printed import specs.
 	var pkgStd = make(map[string]bool)

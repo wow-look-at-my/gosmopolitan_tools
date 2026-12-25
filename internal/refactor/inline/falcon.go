@@ -1,6 +1,8 @@
 // Copyright The Go Authors. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
+// falcon.go holds falconResult.
+
 package inline
 
 // This file defines the callee side of the "fallible constant" analysis.
